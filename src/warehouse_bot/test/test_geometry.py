@@ -3,10 +3,10 @@ import math
 import pytest
 
 from warehouse_bot.geometry import (
+    clamp,
     distance_and_angle_to_goal,
     normalize_angle,
     yaw_from_quaternion,
-    clamp,
 )
 
 
@@ -70,7 +70,10 @@ def test_clamp_caps_positive():
 def test_clamp_caps_negetive():
     assert clamp(-4.7, 1.0) == pytest.approx(-1.0)
 
-    
+
 def test_clamp_caps_unchanged():
     assert clamp(0.3, 1.0) == pytest.approx(0.3)
-    
+
+
+def test_clamp_caps_negative():
+    assert clamp(-4.7, 1.0) == pytest.approx(-1.0)
