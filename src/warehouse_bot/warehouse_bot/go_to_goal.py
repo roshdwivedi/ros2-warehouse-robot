@@ -27,8 +27,11 @@ class GoToGoal(Node):
 
     def __init__(self):
         super().__init__('go_to_goal')
-        self.goal_x = 8.0
-        self.goal_y = 3.0
+        self.declare_parameter('goal_x', 3.0)
+        self.goal_x = self.get_parameter('goal_x').value
+        self.declare_parameter('goal_y', 1.0)
+        self.goal_y = self.get_parameter('goal_y').value
+        self.get_logger().info(f'Goal: ({self.goal_x:.2f}, {self.goal_y:.2f})')
         # Robot pose: None until the first odom message arrives
         self.x = None
         self.y = None
