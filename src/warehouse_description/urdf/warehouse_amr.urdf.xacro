@@ -88,9 +88,8 @@
       <material name="black"/>
     </visual>
     <collision>
-      <origin xyz="0 0 0" rpy="${pi/2} 0 0"/>
       <geometry>
-        <cylinder radius="${wheel_radius}" length="${wheel_width}"/>  
+        <sphere radius="${wheel_radius}"/>
       </geometry>
     </collision>
     <!-- left_wheel-->
@@ -115,9 +114,8 @@
       <material name="black"/>
     </visual>
     <collision>
-      <origin  xyz="0 0 0" rpy="${pi/2} 0 0"/>
       <geometry>
-        <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+        <sphere radius="${wheel_radius}"/>
       </geometry>
     </collision>
     <!--right_wheel-->
@@ -151,7 +149,7 @@
   <joint name="front_caster_joint" type="fixed">
     <parent link="base_link"/>
     <child link="front_caster"/>
-    <origin xyz="${caster_x} 0 ${caster_radius - wheel_radius}" rpy="0 0 0"/>
+    <origin xyz="${caster_x} 0 ${caster_radius - wheel_radius + 0.002}" rpy="0 0 0"/>
   </joint>
 
   <!--Rear caster wheel-->
@@ -173,7 +171,7 @@
   <joint name="rear_caster_joint" type="fixed">
     <parent link="base_link"/>
     <child link="rear_caster"/>
-    <origin xyz="${-caster_x} 0 ${caster_radius - wheel_radius}" rpy="0 0 0"/>
+    <origin xyz="${-caster_x} 0 ${caster_radius - wheel_radius + 0.002}" rpy="0 0 0"/>
   </joint>
   <!--Lidar-->
     <link name="lidar_link">
@@ -205,6 +203,7 @@
       <wheel_separation>${2*wheel_y}</wheel_separation>
       <wheel_radius>${wheel_radius}</wheel_radius>
       <max_linear_acceleration>1.0</max_linear_acceleration>
+      <max_angular_acceleration>2.0</max_angular_acceleration>
       <topic>cmd_vel</topic>
       <odom_topic>odom</odom_topic>
       <tf_topic>tf</tf_topic>
@@ -225,6 +224,16 @@
   <gazebo reference="rear_caster">
     <mu1>0.001</mu1>
     <mu2>0.001</mu2>
+  </gazebo>
+
+  <gazebo reference="left_wheel">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
+  </gazebo>
+
+  <gazebo reference="right_wheel">
+    <mu1>1.0</mu1>
+    <mu2>1.0</mu2>
   </gazebo>
 
     <gazebo reference="lidar_link">
