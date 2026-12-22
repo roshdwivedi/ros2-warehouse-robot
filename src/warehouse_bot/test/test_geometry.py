@@ -5,9 +5,14 @@ import pytest
 from warehouse_bot.geometry import (
     clamp,
     distance_and_angle_to_goal,
+    min_distance_in_sector,
     normalize_angle,
     yaw_from_quaternion,
 )
+
+RANGES = [1.0, 2.5, math.inf, 0.8, 1.5, 0.4, 3.0]
+ANGLE_MIN = math.radians(-90)
+ANGLE_INCREMENT = math.radians(30)
 
 
 def test_minus_340_becomes_20_degrees():
@@ -77,3 +82,19 @@ def test_clamp_caps_unchanged():
 
 def test_clamp_caps_negative():
     assert clamp(-4.7, 1.0) == pytest.approx(-1.0)
+
+
+def test_sector_finds_closest_in_front():
+    result = min_distance_in_sector(RANGES, ANGLE_MIN, ANGLE_INCREMENT, math.radians(40))
+    assert result == pytest.approx(0.8)
+
+
+def test_wider_sector_sees_side_obstacle():
+    result = min_distance_in_sector(RANGES, ANGLE_MIN, ANGLE_INCREMENT, math.radians(70))
+    assert result == pytest.approx(0.4)
+
+
+def test_nothing_in_front_returns_inf():
+    ranges = [math.inf] * 7
+    result = min_distance_in_sector(ranges, ANGLE_MIN, ANGLE_INCREMENT, math.radians(40))
+    assert result == math.inf

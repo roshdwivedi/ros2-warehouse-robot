@@ -21,3 +21,13 @@ def yaw_from_quaternion(x, y, z, w):
 def clamp(value, limit):
     """Return value limited to the range [-limit, limit]."""
     return max(-limit, min(value, limit))
+
+
+def min_distance_in_sector(ranges, angle_min, angle_increment, half_width):
+    """Return the closest finite range within +-half_width of straight ahead."""
+    closest = math.inf
+    for i, r in enumerate(ranges):
+        angle = angle_min + i * angle_increment
+        if abs(angle) <= half_width and math.isfinite(r):
+            closest = min(closest, r)
+    return closest
